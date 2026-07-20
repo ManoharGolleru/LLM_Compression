@@ -1,0 +1,30 @@
+{
+  "limits": {
+    "max_models": 4,
+    "max_model_bytes": 2000000000,
+    "max_total_model_bytes": 4000000000,
+    "min_free_disk_bytes": 1000000000
+  },
+  "models": [
+    {
+      "name": "tiny-random-gpt2",
+      "provider": "huggingface",
+      "model_id": "hf-internal-testing/tiny-random-gpt2",
+      "revision": "main",
+      "license": "apache-2.0",
+      "parameter_count": 111968,
+      "estimated_size_bytes": 5000000,
+      "tags": ["quick", "causal-lm"]
+    },
+    {
+      "name": "tiny-random-bert",
+      "provider": "huggingface",
+      "model_id": "hf-internal-testing/tiny-random-bert",
+      "revision": "main",
+      "license": "apache-2.0",
+      "parameter_count": 87929,
+      "estimated_size_bytes": 5000000,
+      "tags": ["quick", "masked-lm"]
+    }
+  ]
+}
