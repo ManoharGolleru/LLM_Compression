@@ -20,9 +20,12 @@ def _iter_safetensors_files(model_dir: Path) -> list[Path]:
     return files
 
 
+
 def _load_tensor(path: Path, name: str) -> np.ndarray:
-    with safe_open(path, framework="np") as handle:
-        return np.asarray(handle.get_tensor(name), dtype=np.float32)
+    with safe_open(path, framework="pt", device="cpu") as handle:
+        tensor = handle.get_tensor(name)
+
+    return tensor.float().numpy()
 
 
 def run_safetensors_tensor_experiment(
