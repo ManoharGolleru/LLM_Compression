@@ -1,0 +1,12 @@
+{
+  "profile": "quick",
+  "protocol_version": "2026-07-20.experimental.0",
+  "stages": ["synthetic_screen"],
+  "synthetic": {"kinds": ["gaussian", "heavy_tail", "outlier"], "shape": [64, 64], "seeds": [0]},
+  "quality_tiers": {
+    "strict_near_lossless": {"relative_ppl_increase_max": 0.005, "aggregate_margin_points": 0.5},
+    "practical_near_lossless": {"relative_ppl_increase_max": 0.01, "aggregate_margin_points": 1.0},
+    "high_retention": {"aggregate_retention_min": 0.98},
+    "maximum_usable": {"aggregate_retention_min": 0.95}
+  }
+}

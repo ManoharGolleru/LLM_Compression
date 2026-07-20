@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llmcompress-research"
+version = "0.1.0a0"
+description = "Experimental architecture-aware LLM compression research toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "LLM Compression Research System"}]
+dependencies = ["numpy>=1.26", "safetensors>=0.4.5"]
+
+[project.optional-dependencies]
+io = []
+test = ["pytest>=8.0"]
+models = ["torch", "transformers>=4.51.0", "accelerate"]
+
+[project.scripts]
+llmcompress = "llmcompress.cli.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llmcompress"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/llmcompress", "tests", "research", "configs", "README.md", "pyproject.toml"]
